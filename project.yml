@@ -1,0 +1,25 @@
+name: NuvemPontos
+options:
+  bundleIdPrefix: br.com.nuvempontos
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  NuvemPontos:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    scheme: {}
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Nuvem de Pontos
+        NSCameraUsageDescription: A câmera é usada para gerar a nuvem de pontos do ambiente.
+        UIRequiredDeviceCapabilities: [arkit]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

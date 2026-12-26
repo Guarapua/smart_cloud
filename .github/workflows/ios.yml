@@ -1,0 +1,39 @@
+name: Compilar app iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar projeto
+        run: xcodegen generate
+
+      - name: Compilar sem assinatura
+        run: >
+          xcodebuild -project NuvemPontos.xcodeproj -scheme NuvemPontos
+          -configuration Release -sdk iphoneos -destination 'generic/platform=iOS'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Empacotar IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/NuvemPontos.app Payload/
+          zip -r NuvemPontos.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NuvemPontos-ipa
+          path: NuvemPontos.ipa
